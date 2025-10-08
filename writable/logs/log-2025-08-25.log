@@ -1,0 +1,83 @@
+CRITICAL - 2025-08-25 06:16:13 --> CodeIgniter\HTTP\Exceptions\BadRequestException: The URI you submitted has disallowed characters: "5
+"
+[Method: GET, Route: cities/5%0A]
+in SYSTEMPATH\Router\Router.php on line 741.
+ 1 SYSTEMPATH\Router\Router.php(207): CodeIgniter\Router\Router->checkDisallowedChars('cities/5
+')
+ 2 SYSTEMPATH\CodeIgniter.php(832): CodeIgniter\Router\Router->handle('cities/5
+')
+ 3 SYSTEMPATH\CodeIgniter.php(455): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2025-08-25 07:06:29 --> mysqli_sql_exception: Unknown column 'latitude' in 'field list' in C:\xampp\htdocs\sportshouse\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\sportshouse\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `latitud...', 0)
+#1 C:\xampp\htdocs\sportshouse\system\Database\BaseConnection.php(738): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `latitud...')
+#2 C:\xampp\htdocs\sportshouse\system\Database\BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `latitud...')
+#3 C:\xampp\htdocs\sportshouse\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `latitud...', Array, false)
+#4 C:\xampp\htdocs\sportshouse\app\Models\LocationModel.php(52): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\sportshouse\app\Controllers\LocationController.php(75): App\Models\LocationModel->getLatLongByMobile('9876543210')
+#6 C:\xampp\htdocs\sportshouse\system\CodeIgniter.php(933): App\Controllers\LocationController->getLatLongByMobile()
+#7 C:\xampp\htdocs\sportshouse\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LocationController))
+#8 C:\xampp\htdocs\sportshouse\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\xampp\htdocs\sportshouse\system\Boot.php(334): CodeIgniter\CodeIgniter->run()
+#10 C:\xampp\htdocs\sportshouse\system\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\xampp\htdocs\sportshouse\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+CRITICAL - 2025-08-25 07:06:29 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'latitude' in 'field list'
+[Method: POST, Route: getLatLongByMobile]
+in SYSTEMPATH\Database\BaseConnection.php on line 692.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `latitude`, `longitude`
+FROM `users`
+WHERE `mobile` = :mobile:', [...], false)
+ 2 APPPATH\Models\LocationModel.php(52): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\LocationController.php(75): App\Models\LocationModel->getLatLongByMobile('9876543210')
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\LocationController->getLatLongByMobile()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LocationController))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-08-25 07:06:29 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'latitude' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(738): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `latitude`, `longitude`
+FROM `users`
+WHERE `mobile` = \'9876543210\'')
+ 2 SYSTEMPATH\Database\BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `latitude`, `longitude`
+FROM `users`
+WHERE `mobile` = \'9876543210\'')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `latitude`, `longitude`
+FROM `users`
+WHERE `mobile` = :mobile:', [...], false)
+ 4 APPPATH\Models\LocationModel.php(52): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\LocationController.php(75): App\Models\LocationModel->getLatLongByMobile('9876543210')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\LocationController->getLatLongByMobile()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LocationController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-08-25 07:06:29 --> [Caused by] mysqli_sql_exception: Unknown column 'latitude' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `latitude`, `longitude`
+FROM `users`
+WHERE `mobile` = \'9876543210\'', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(738): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `latitude`, `longitude`
+FROM `users`
+WHERE `mobile` = \'9876543210\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `latitude`, `longitude`
+FROM `users`
+WHERE `mobile` = \'9876543210\'')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `latitude`, `longitude`
+FROM `users`
+WHERE `mobile` = :mobile:', [...], false)
+ 5 APPPATH\Models\LocationModel.php(52): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\LocationController.php(75): App\Models\LocationModel->getLatLongByMobile('9876543210')
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\LocationController->getLatLongByMobile()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\LocationController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
